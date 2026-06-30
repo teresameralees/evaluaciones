@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeNI - Panel de Desarrollador</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #1a1d20; color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .card-danger { background-color: #212529; border: 1px solid #dc3545; border-radius: 15px; }
+        .text-neon { color: #0dcaf0; }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100">
+
+<div class="container" style="max-width: 600px;">
+    
+    <div class="text-center mb-4">
+        <i class="bi bi-terminal-fill fs-1 text-neon"></i>
+        <h2 class="fw-bold mt-2">GeNI <span class="text-neon">DevPanel</span></h2>
+        <p class="text-muted">Herramientas exclusivas de administración y pruebas.</p>
+    </div>
+
+    <div class="card card-danger p-4 shadow-lg mb-4">
+        <h4 class="text-danger fw-bold"><i class="bi bi-exclamation-triangle-fill me-2"></i> Zona de Peligro</h4>
+        <p class="small text-secondary mb-4">Esta acción borrará todas las evaluaciones, objetivos, minutas y calificaciones de la Base de Datos. Los empleados y usuarios seguirán existiendo.</p>
+        
+        <div class="input-group mb-3">
+            <input type="text" id="inputSeguridad" class="form-control bg-dark text-light border-danger" placeholder="Escribe 'BORRAR' para confirmar">
+            <button class="btn btn-danger fw-bold px-4" id="btnNuke" onclick="borrarTodo()" disabled>
+                <i class="bi bi-trash3-fill me-1"></i> Resetear Flujo
+            </button>
+        </div>
+        <div id="mensajeConsola" class="small fw-bold"></div>
+    </div>
+
+    <div class="text-center">
+        <a href="dashboard.html" class="btn btn-outline-light rounded-pill px-4"><i class="bi bi-arrow-left me-2"></i> Volver a la App Normal</a>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('inputSeguridad').addEventListener('input', function() {
+        const btn = document.getElementById('btnNuke');
+        if(this.value === 'BORRAR') {
+            btn.disabled = false;
+        } else {
+            btn.disabled = true;
+        }
+    });
+
+    async function borrarTodo() {
+        const btn = document.getElementById('btnNuke');
+        const consola = document.getElementById('mensajeConsola');
+        
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Borrando...';
+        btn.disabled = true;
+        consola.className = "small mt-2 text-warning";
+        consola.textContent = "Ejecutando limpieza en SQL Server...";
+
+        try {
+            const respuesta = await fetch('${CONFIG.API_URL}/dev/reset-flujo', {
+                method: 'DELETE'
+            });
+
+            const resultado = await respuesta.json();
+
+            if (respuesta.ok) {
+                consola.className = "small mt-2 text-success";
+                consola.innerHTML = `<i class="bi bi-check-circle-fill"></i> ${resultado.mensaje}`;
+                document.getElementById('inputSeguridad').value = '';
+            } else {
+                consola.className = "small mt-2 text-danger";
+                consola.textContent = `Error: ${resultado.mensaje}`;
+            }
+        } catch (error) {
+            consola.className = "small mt-2 text-danger";
+            consola.textContent = "Fallo de conexión con el servidor Node.js";
+        }
+        
+        setTimeout(() => {
+            btn.innerHTML = '<i class="bi bi-trash3-fill me-1"></i> Resetear Flujo';
+            if(document.getElementById('inputSeguridad').value !== 'BORRAR') btn.disabled = true;
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>

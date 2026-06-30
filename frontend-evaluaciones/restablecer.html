@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeNI - Restablecer Contraseña</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        body { background-color: #f8fafc; }
+        .reset-card { width: 100%; max-width: 450px; border-radius: 16px; border: none; }
+        .logo-container-reset { text-align: center; margin-bottom: 25px; }
+        .icon-right { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; cursor: pointer; z-index: 10; }
+        .input-group-custom-reset { position: relative; }
+        .input-group-custom-reset input { padding-right: 40px; }
+    </style>
+</head>
+<body class="d-flex align-items-center justify-content-center vh-100 position-relative">
+
+    <div class="dropdown position-absolute top-0 end-0 m-4 z-3">
+        <button class="btn btn-sm btn-outline-secondary dropdown-toggle shadow-sm bg-white rounded-pill px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-globe2 me-1"></i> <span id="textoIdiomaActual">Español</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px;">
+            <li><button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="en">🇺🇸 <span class="ms-2">English</span></button></li>
+            <li><button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="es">🇲🇽 <span class="ms-2">Español</span></button></li>
+        </ul>
+    </div>
+
+    <div class="card reset-card shadow-lg p-4 p-md-5">
+        
+        <div class="logo-container-reset">
+            <div class="d-inline-flex align-items-center justify-content-center shadow-sm mb-3" style="width: 60px; height: 60px; border-radius: 50%; background-color: white;">
+                <img src="images/logoF.png" alt="GeNI" style="width: 40px; object-fit: contain;">
+            </div>
+            <h3 class="fw-bold mb-1" style="color: var(--geni-navy);" data-i18n="tit_restablecer"></h3>
+            <p class="text-muted small mb-0" data-i18n="desc_restablecer"></p>
+        </div>
+        
+        <form id="formRestablecer">
+            <div class="mb-4">
+                <label for="nuevaPassword" class="form-label small fw-bold text-uppercase" style="color: var(--geni-gray);" data-i18n="lbl_nueva_pass"></label>
+                <div class="input-group-custom-reset">
+                    <input type="password" class="form-control bg-light border-light shadow-none p-3" id="nuevaPassword" required minlength="6" data-i18n-placeholder="ph_min_caracteres">
+                    <i class="bi bi-eye-slash icon-right" id="togglePassword"></i>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-geni-teal w-100 py-3 fw-bold shadow-sm mb-3" id="btnGuardar">
+                <i class="bi bi-shield-lock-fill me-2"></i> <span data-i18n="btn_guardar"></span>
+            </button>
+            
+            <div class="text-center mt-3">
+                <a href="login.html" class="text-decoration-none small fw-bold" style="color: var(--accent-blue);">
+                    <i class="bi bi-arrow-left me-1"></i> <span data-i18n="btn_volver"></span>
+                </a>
+            </div>
+        </form>
+
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/reestablecer.js"></script>
+</body>
+</html>

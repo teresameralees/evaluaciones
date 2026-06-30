@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeNI - Objetivos de Evaluación</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="css/global.css">
+</head>
+<body class="body-dashboard-objetivos">
+
+<nav class="navbar navbar-expand-lg navbar-universal">
+    <div class="container-fluid px-lg-4">
+        <a class="navbar-brand" href="dashboard.html">
+            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2 shadow-sm" style="width: 30px; height: 30px; overflow: hidden;">
+                <img src="images/logoF.png" alt="Logo GeNI" style="width: 100%; height: 100%; object-fit: cover; padding: 2px;">
+            </div>
+            GeNI Evaluaciones
+        </a>
+
+        <div class="dropdown ms-auto me-3">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle shadow-none rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-globe2 me-1"></i> <span id="textoIdiomaActual">Español</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px;">
+                <li>
+                    <button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="en">
+                        🇺🇸 <span class="ms-2">English</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="es">
+                        🇲🇽 <span class="ms-2">Español</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menuUniversal">
+            <i class="bi bi-list fs-3"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuUniversal">
+            <ul class="navbar-nav mx-auto" id="menuDinamico"></ul>
+            
+            <div class="d-flex align-items-center mt-3 mt-lg-0 border-start ps-lg-4 border-light border-opacity-25 ms-auto">
+                <span class="text-white me-3 fw-medium" style="font-size: 0.9rem;" id="nombre_jefe">
+                    <i class="bi bi-person-circle me-1 opacity-75"></i> Cargando...
+                </span>
+                <button class="btn-logout-nav" id="btnCerrarSesion"><i class="bi bi-box-arrow-right me-1"></i> <span data-i18n="nav_salir"></span></button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="main-wrapper container"> 
+    <div class="header-section text-center position-relative">
+        <div class="d-flex flex-column justify-content-center align-items-center position-relative">
+            <h1 class="welcome-title" data-i18n="tit_dash"></h1>
+            <p class="text-muted" style="font-size: 0.95rem; max-width: 600px; margin-bottom: 0;" data-i18n="desc_dash"></p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center g-4">
+        
+        <div class="col-md-6 col-lg-5">
+            <a href="lista_objetivos.html" id="linkRetos" class="card-enlace">
+                <div class="module-card card-reto">                    
+                    <div class="icon-well well-blue">
+                        <i class="bi bi-bullseye"></i> 
+                    </div>
+                    <h3 class="module-title" data-i18n="tit_retos"></h3>
+                    <p class="module-desc" data-i18n="desc_retos"></p>
+                    
+                    <div class="action-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-5">
+            <a href="lista_funciones.html" id="linkFunciones" class="card-enlace">
+                <div class="module-card card-funcional">                    
+                    <div class="icon-well well-green">
+                        <i class="bi bi-briefcase-fill"></i>
+                    </div>
+                    <h3 class="module-title" data-i18n="tit_func"></h3>
+                    <p class="module-desc" data-i18n="desc_func"></p>
+                    
+                    <div class="action-arrow">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard_objetivos.js"></script>
+</body>
+</html>

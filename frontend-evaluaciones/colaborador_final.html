@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeNI - Evaluación Final</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/global.css?v=7">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-universal shadow-sm">
+    <div class="container-fluid px-lg-4">
+        <a class="navbar-brand" href="dashboard_colaborador.html">
+            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2 shadow-sm" style="width: 30px; height: 30px; overflow: hidden;">
+                <img src="images/logoF.png" alt="Logo GeNI" style="width: 100%; height: 100%; object-fit: cover; padding: 2px;">
+            </div>
+            GeNI Evaluaciones
+        </a>
+
+        <div class="dropdown ms-auto me-3">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle shadow-none rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-globe2 me-1"></i> <span id="textoIdiomaActual">Español</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px;">
+                <li>
+                    <button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="en">
+                        🇺🇸 <span class="ms-2">English</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="es">
+                        🇲🇽 <span class="ms-2">Español</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menuUniversal">
+            <i class="bi bi-list fs-3"></i>
+        </button>
+
+       <div class="collapse navbar-collapse" id="menuUniversal">
+           <ul class="navbar-nav mx-auto" id="menuDinamico"></ul>
+            <div class="d-flex align-items-center mt-3 mt-lg-0 border-start ps-lg-4 border-light border-opacity-25 ms-auto">
+                <span class="text-white me-3 fw-medium" style="font-size: 0.9rem;" id="nav_nombre_colaborador">
+                    <i class="bi bi-person-circle me-1 opacity-75"></i> Cargando...
+                </span>
+                <button class="btn-logout-nav" id="btnCerrarSesion"><i class="bi bi-box-arrow-right me-1"></i> <span data-i18n="nav_salir"></span></button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container breadcrumb-container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom mb-0">
+            <li class="breadcrumb-item"><a href="dashboard_colaborador.html"><i class="bi bi-house-door-fill me-1"></i><span data-i18n="bread_inicio"></span></a></li>
+            <li class="breadcrumb-item active" aria-current="page" data-i18n="bread_eval_final"></li>
+        </ol>
+    </nav>
+</div>
+
+<div class="container pb-5">
+    <div class="row justify-content-center mt-3">
+        <div class="col-lg-9">
+            
+            <div id="pantalla_carga" class="text-center py-5">
+                <div class="spinner-border text-success" style="width: 3rem; height: 3rem;"></div>
+                <p class="mt-3 text-muted fw-medium" data-i18n="carga_calculando"></p>
+            </div>
+
+            <div id="contenido_final" class="card-resultado d-none">
+                <h3 class="fw-bold mb-4" style="color: var(--geni-navy); letter-spacing: -0.5px;"><span data-i18n="tit_resultado"></span> <span id="ui_anio"></span></h3>
+                
+                <div class="calificacion-card">
+                    <div class="calificacion-label" data-i18n="lbl_calificacion"></div>
+                    <div class="calificacion-numero" id="display_calificacion">0.0</div>
+                    
+                    <div class="progress-calificacion">
+                        <div class="progress-bar-calificacion" id="barra_calificacion" style="width: 0%; background-color: #cbd5e1;"></div>
+                    </div>
+                    
+                    <h5 class="fw-bold mb-0" id="texto_desempeno">Calculando...</h5>
+                </div>
+                <p class="text-muted mb-4 px-md-5" data-i18n="desc_resultado"></p>
+
+                <hr class="text-muted opacity-25 my-4">
+
+                <div class="row g-3 text-start">
+                    <div class="col-md-4">
+                        <div class="breakdown-card border-bottom border-primary border-4">
+                            <p class="small text-muted mb-1 text-uppercase fw-bold"><i class="bi bi-bullseye text-primary me-2"></i> <span data-i18n="card_retos"></span></p>
+                            <div class="d-flex align-items-baseline">
+                                <h3 class="fw-bold text-dark mb-0 me-1" id="puntaje_reto">0</h3>
+                                <span class="text-muted small fw-medium">/ 30 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="breakdown-card border-bottom border-success border-4">
+                            <p class="small text-muted mb-1 text-uppercase fw-bold"><i class="bi bi-briefcase-fill text-success me-2"></i> <span data-i18n="card_funciones"></span></p>
+                            <div class="d-flex align-items-baseline">
+                                <h3 class="fw-bold text-dark mb-0 me-1" id="puntaje_funcional">0</h3>
+                                <span class="text-muted small fw-medium">/ 40 pts</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="breakdown-card border-bottom border-warning border-4">
+                            <p class="small text-muted mb-1 text-uppercase fw-bold"><i class="bi bi-person-hearts text-warning me-2"></i> <span data-i18n="card_competencias"></span></p>
+                            <div class="d-flex align-items-baseline">
+                                <h3 class="fw-bold text-dark mb-0 me-1" id="puntaje_competencias">0</h3>
+                                <span class="text-muted small fw-medium">/ 30 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ORDEN ESTRICTO DE CARGA -->
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/colaborador_final.js"></script>
+</body>
+</html>

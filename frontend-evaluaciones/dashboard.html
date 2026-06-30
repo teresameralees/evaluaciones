@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeNI - Panel Principal del Líder</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/global.css?v=7">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-universal shadow-sm">
+    <div class="container-fluid px-lg-4">
+        <a class="navbar-brand" href="dashboard.html">
+            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2 shadow-sm" style="width: 30px; height: 30px; overflow: hidden;">
+                <img src="images/logoF.png" alt="Logo GeNI" style="width: 100%; height: 100%; object-fit: cover; padding: 2px;">
+            </div>
+            GeNI Evaluaciones
+        </a>
+
+        <div class="dropdown ms-auto me-3">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle shadow-none rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-globe2 me-1"></i> <span id="textoIdiomaActual">Español</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px;">
+                <li><button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="en">🇺🇸 <span class="ms-2">English</span></button></li>
+                <li><button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="es">🇲🇽 <span class="ms-2">Español</span></button></li>
+            </ul>
+        </div>
+
+        <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menuUniversal">
+            <i class="bi bi-list fs-3"></i>
+        </button>
+
+       <div class="collapse navbar-collapse" id="menuUniversal">
+           <ul class="navbar-nav mx-auto" id="menuDinamico"></ul>
+            <div class="d-flex align-items-center mt-3 mt-lg-0 border-start ps-lg-4 border-light border-opacity-25 ms-auto">
+                <span class="text-white me-3 fw-medium" style="font-size: 0.9rem;" id="nombre_jefe">
+                    <i class="bi bi-person-circle me-1 opacity-75"></i> Cargando...
+                </span>
+                <button class="btn-logout-nav" id="btnCerrarSesion"><i class="bi bi-box-arrow-right me-1"></i> <span data-i18n="nav_salir"></span></button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-1" style="color: var(--geni-navy); letter-spacing: -0.5px;" id="texto_bienvenida">
+                <span data-i18n="tit_hola"></span>
+            </h2>
+            <p class="text-muted mb-0" data-i18n="desc_filtro"></p>
+        </div>
+        <div class="bg-white px-3 py-2 rounded-3 shadow-sm border fw-bold text-secondary text-uppercase small">
+            <i class="bi bi-calendar3 me-1 text-primary"></i> <span data-i18n="lbl_ciclo"></span> <span id="ui_anio"></span>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-primary border-4 h-100 kpi-interactive" id="card_todos">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <p class="text-muted small text-uppercase fw-bold mb-0" data-i18n="kpi_equipo"></p>
+                        <i class="bi bi-people-fill text-primary opacity-50 fs-5"></i>
+                    </div>
+                    <h2 class="fw-bold mb-0 text-dark d-flex align-items-center">
+                        <span id="kpi_total_equipo">-</span>
+                        <div class="kpi-hint text-primary ms-auto"><i class="bi bi-funnel-fill me-1"></i><span data-i18n="kpi_ver_todos"></span></div>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-warning border-4 h-100 kpi-interactive" id="card_pendientes">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <p class="text-muted small text-uppercase fw-bold mb-0" data-i18n="kpi_pendientes"></p>
+                        <i class="bi bi-hourglass-split text-warning opacity-50 fs-5"></i>
+                    </div>
+                    <h2 class="fw-bold mb-0 text-warning d-flex align-items-center">
+                        <span id="kpi_pendientes">-</span>
+                        <div class="kpi-hint text-warning ms-auto"><i class="bi bi-funnel-fill me-1"></i><span data-i18n="kpi_filtrar"></span></div>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-success border-4 h-100 kpi-interactive" id="card_evaluados">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <p class="text-muted small text-uppercase fw-bold mb-0" data-i18n="kpi_promedio"></p>
+                        <i class="bi bi-graph-up-arrow text-success opacity-50 fs-5"></i>
+                    </div>
+                    <h2 class="fw-bold mb-0 text-success d-flex align-items-center">
+                        <span id="kpi_promedio">-</span>
+                        <div class="kpi-hint text-success ms-auto"><i class="bi bi-funnel-fill me-1"></i><span data-i18n="kpi_evaluados"></span></div>
+                    </h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 border-start border-info border-4 h-100 kpi-interactive" id="card_sobresalientes">
+                <div class="card-body position-relative">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <p class="text-muted small text-uppercase fw-bold mb-0" data-i18n="kpi_sobresalientes"></p>
+                        <i class="bi bi-star-fill text-info opacity-50 fs-5"></i>
+                    </div>
+                    <h2 class="fw-bold mb-0 text-info d-flex align-items-center">
+                        <span id="kpi_sobresalientes">-</span>
+                        <div class="kpi-hint text-info ms-auto"><i class="bi bi-funnel-fill me-1"></i><span data-i18n="kpi_ver_top"></span></div>
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenedor_tabla" class="mb-4 d-none">
+        <div class="card shadow-lg border-0" style="border-top: 4px solid var(--accent-blue); animation: fadeInDown 0.3s ease;">
+            <div class="card-header bg-white py-3 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <h6 class="mb-0 fw-bold" style="color: var(--geni-navy);">
+                    <i class="bi bi-person-lines-fill text-primary me-2"></i> 
+                    <span id="titulo_tabla" data-i18n="tit_tabla"></span>
+                </h6>
+                <div class="input-group" style="max-width: 300px;">
+                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                    <input type="text" id="buscadorEquipo" class="form-control border-start-0 bg-light shadow-none" data-i18n-placeholder="buscar_ph">
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="py-3 px-4 text-uppercase small fw-bold text-muted" data-i18n="th_colab"></th>
+                            <th class="py-3 px-4 text-uppercase small fw-bold text-muted text-center" data-i18n="th_fase"></th>
+                            <th class="py-3 px-4 text-uppercase small fw-bold text-muted text-center" data-i18n="th_calif"></th>
+                            <th class="py-3 px-4 text-uppercase small fw-bold text-muted text-center" data-i18n="th_accion"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla_equipo">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 mb-4 h-100">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0 fw-bold" style="color: var(--geni-navy);">
+                        <i class="bi bi-activity text-teal me-2"></i> <span data-i18n="tit_grafica"></span>
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div style="height: 300px; position: relative;">
+                        <canvas id="graficaDistribucion"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100" style="background-color: #f8fafc;">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold text-uppercase mb-4" style="color: var(--geni-gray); letter-spacing: 0.5px;" data-i18n="tit_acciones"></h6>
+                    
+                    <a href="dashboard_Objetivos.html" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm mb-3 module-card-hover" style="border-left: 4px solid #0284c7;">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="bi bi-bullseye fs-4 text-primary"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark" data-i18n="acc_plan_tit"></h6>
+                                    <span class="small text-muted" data-i18n="acc_plan_desc"></span>
+                                </div>
+                                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="lista_seguimiento.html" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm mb-3 module-card-hover" style="border-left: 4px solid #d97706;">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="bi bi-graph-up-arrow fs-4 text-warning"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark" data-i18n="acc_rev_tit"></h6>
+                                    <span class="small text-muted" data-i18n="acc_rev_desc"></span>
+                                </div>
+                                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a href="lista_final.html" class="text-decoration-none">
+                        <div class="card border-0 shadow-sm module-card-hover" style="border-left: 4px solid #16a34a;">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-light p-3 rounded-circle me-3"><i class="bi bi-award-fill fs-4 text-success"></i></div>
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-dark" data-i18n="acc_eval_tit"></h6>
+                                    <span class="small text-muted" data-i18n="acc_eval_desc"></span>
+                                </div>
+                                <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                            </div>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ORDEN ESTRICTO DE CARGA -->
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/dashboard.js"></script> 
+
+</body>
+</html>

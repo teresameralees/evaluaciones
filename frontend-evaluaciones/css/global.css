@@ -1,0 +1,951 @@
+/* 🎨 PALETA GeNI PREMIUM */
+:root { 
+    --geni-navy: #1F474E; 
+    --geni-teal: #0C8382; 
+    --geni-orange: #E88C2C; 
+    --accent-green: #16a34a; 
+    --accent-blue: #0284c7;
+    --geni-gray: #656565;
+    --bg-soft-blue: #f0f9ff; 
+    --bg-soft-green: #f0fdf4;
+    --bg-soft-orange: #fff7ed;
+}
+
+body { 
+    background-color: #f8fafc; 
+    font-family: 'Segoe UI', system-ui, sans-serif; 
+    color: #334155; 
+}
+
+/* --- ESTILOS MODERNOS PARA LA BARRA DE NAVEGACIÓN UNIVERSAL --- */
+.navbar-universal {
+    /* Gradiente elegante usando los tonos oscuros corporativos */
+    background: linear-gradient(135deg, #051214 0%, #1F474E 100%);
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    box-shadow: 0 4px 12px rgba(5, 18, 20, 0.4);
+}
+
+/* 🚀 ARREGLO PARA LA MARCA: "GeNI Evaluaciones" */
+.navbar-universal .navbar-brand {
+    color: #ffffff !important; /* Forzamos blanco para matar el texto negro */
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.navbar-universal .navbar-brand:hover {
+    color: #AEC7C3 !important; /* Se vuelve verde clarito al pasar el mouse */
+}
+
+/* Efectos suaves en los enlaces normales */
+.navbar-universal .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.navbar-universal .nav-link:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.navbar-universal .nav-link.show, .navbar-universal .nav-link:focus 
+{
+    color: #ffffff !important; 
+    /* Opcional: si quieres que se quede con el fondito verde al estar abierto, descomenta la línea de abajo */
+    background-color: rgba(12, 131, 130, 0.45); 
+}
+
+/* Iluminar el enlace activo */
+.navbar-universal .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(12, 131, 130, 0.45); /* Color principal más fuerte */
+    border-bottom: 3px solid #E88C2C; /* Subrayado con el Naranja corporativo */
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+}
+
+/* Estilo limpio para los Dropdowns (Submenús) */
+.navbar-universal .dropdown-menu {
+    border-radius: 12px;
+    padding: 10px 0;
+    box-shadow: 0 10px 25px rgba(5, 18, 20, 0.15) !important;
+    border: 1px solid rgba(31, 71, 78, 0.1); /* Borde súper sutil marino */
+}
+
+/* El texto que separa las categorías en el menú */
+.navbar-universal .dropdown-header {
+    color: #E88C2C !important; /* Naranja corporativo para resaltar */
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.navbar-universal .dropdown-item {
+    font-size: 0.95rem;
+    color: #1F474E; /* Texto en tono marino */
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+
+.navbar-universal .dropdown-item:hover {
+    background-color: rgba(174, 199, 195, 0.2); /* Fondo con el color claro */
+    color: #0C8382; /* El texto se pinta del Color Principal */
+    padding-left: 1.5rem; /* Efecto súper moderno: el texto se desliza a la derecha */
+}
+/* 🚀 Matar el texto negro por defecto de Bootstrap al dar clic (active/focus) */
+/* 🚀 Matar el texto negro por defecto de Bootstrap al dar clic (active/focus) */
+.navbar-universal .dropdown-item:active,
+.navbar-universal .dropdown-item:focus,
+.navbar-universal .dropdown-item.active {
+    background-color: rgba(174, 199, 195, 0.3) !important; /* Fondo del color claro corporativo */
+    color: #0C8382 !important; /* Mantenemos tu color principal brillante */
+    outline: none !important;
+}
+
+.btn-logout-nav { 
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); 
+    color: white; font-weight: 600; border-radius: 50px; padding: 6px 18px; transition: all 0.3s ease; font-size: 0.9rem;
+}
+
+.btn-logout-nav:hover { 
+    background: white; color: var(--geni-teal); box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.empty-state {
+    border: 2px dashed #cbd5e1;
+    border-radius: 20px;
+    padding: 60px 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: #94a3b8;
+    margin-bottom: 20px;
+    display: block;
+}
+/* ESTILOS DE COMPONENTES REUTILIZABLES (Tarjetas, Botones, Tablas) */
+.card { border: none; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.04); overflow: hidden; }
+.card-header-custom { background-color: white; border-bottom: 1px solid #f0f0f0; color: var(--geni-navy); font-weight: 800; font-size: 1.05rem;}
+
+.btn-accent-green { background-color: var(--accent-green); color: white; border: none; font-weight: 600; transition: all 0.3s;}
+.btn-accent-green:hover { background-color: #15803d; color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(22, 163, 74, 0.3); }
+
+.btn-geni-orange { background-color: var(--geni-orange); color: white; border: none; font-weight: bold; transition: all 0.3s;}
+.btn-geni-orange:hover { background-color: #cf7a23; color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(232, 140, 44, 0.3); }
+
+.caja-empleados { max-height: 220px; overflow-y: auto; background-color: #fcfcfc; border-radius: 12px; border: 1px solid #eee; padding: 5px;}
+.empleado-item { transition: all 0.2s ease-in-out; cursor: pointer; border-bottom: 1px solid #f0f0f0; border-radius: 8px;}
+.empleado-item:hover { background-color: #f8f9fa; transform: translateX(5px); }
+.empleado-item.seleccionado { background-color: var(--bg-soft-green); border-left: 4px solid var(--accent-green); }
+
+.form-check-input.chk-custom { transform: scale(1.3); cursor: pointer; border-color: var(--geni-gray); }
+.form-check-input.chk-custom:checked { background-color: var(--accent-green); border-color: var(--accent-green); }
+
+.form-control:focus {
+    border-color: var(--accent-green) !important;
+    box-shadow: 0 0 0 0.25rem rgba(22, 163, 74, 0.25) !important;
+    background-color: white !important;
+}
+
+.breadcrumb-container { 
+    padding: 5px 0 15px 0; 
+    background-color: transparent; 
+}
+
+/* Usamos la magia de las variables nativas de Bootstrap 5 */
+.breadcrumb-custom { 
+    margin: 0; 
+    padding: 0; 
+    font-size: 0.9rem; 
+    font-weight: 600; 
+    --bs-breadcrumb-divider: "›"; /* Cambia el separador limpiamente */
+    --bs-breadcrumb-divider-color: #adb5bd; /* Color de la flecha */
+}
+
+.breadcrumb-custom .breadcrumb-item a { 
+    color: var(--geni-teal); 
+    text-decoration: none; 
+    transition: color 0.2s ease; 
+}
+
+.breadcrumb-custom .breadcrumb-item a:hover { 
+    color: var(--geni-navy); 
+    text-decoration: underline; 
+}
+
+/* Forzamos el color activo con !important por si hay conflictos de herencia */
+.breadcrumb-custom .breadcrumb-item.active { 
+    color: var(--geni-gray) !important; 
+}
+
+/* --- VARIANTES DE COLOR PARA MÓDULOS (Retos = Azul) --- */
+.btn-accent-blue { 
+    background-color: var(--accent-blue); color: white; border: none; font-weight: 600; transition: all 0.3s;
+}
+.btn-accent-blue:hover { 
+    background-color: #0369a1; color: white; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(2, 132, 199, 0.3);
+}
+
+/* Checkbox azul */
+.form-check-input.chk-custom-blue:checked { 
+    background-color: var(--accent-blue); border-color: var(--accent-blue); 
+}
+
+/* Fila seleccionada azul */
+.empleado-item.seleccionado-blue { 
+    background-color: var(--bg-soft-blue); border-left: 4px solid var(--accent-blue); 
+}
+
+/* Glow azul para los inputs */
+.input-focus-blue:focus {
+    border-color: var(--accent-blue) !important;
+    box-shadow: 0 0 0 0.25rem rgba(2, 132, 199, 0.25) !important;
+    background-color: white !important;
+}
+
+  /* Tarjetas de Resultados) */
+        .card-resultado {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .calificacion-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin: 0 auto 30px auto;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .calificacion-numero {
+            font-size: 5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 5px;
+            letter-spacing: -2px;
+        }
+
+        .calificacion-label {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: #64748b;
+        }
+
+        .progress-calificacion {
+            height: 8px;
+            border-radius: 10px;
+            background-color: #e2e8f0;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar-calificacion {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s ease-in-out, background-color 0.3s;
+        }
+
+        .breakdown-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s;
+        }
+        .breakdown-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+    /* --- TARJETAS DE METAS (Módulo Colaboradores) --- */
+.card-metas { 
+    background: white; border: none; border-radius: 16px; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03); overflow: hidden; 
+    height: 100%; display: flex; flex-direction: column; 
+}
+.card-metas .card-header-custom { 
+    background-color: white; padding: 20px 25px; border-bottom: 2px solid #f1f5f9; 
+}
+.card-metas .card-body-custom { 
+    padding: 25px; flex-grow: 1; background-color: #f8fafc; 
+}
+
+.obj-item { 
+    background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-bottom: 15px; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.2s ease;
+}
+.obj-item:hover { transform: translateX(5px); }
+
+/* Bordes decorativos */
+.border-blue { border-left: 4px solid var(--accent-blue); }
+.border-green { border-left: 4px solid var(--accent-green); }
+
+/* --- DISEÑO DE "HOJA OFICIAL" (Para Minutas y Reportes) --- */
+.hoja-oficial {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 6px solid var(--accent-blue);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    padding: 40px;
+    min-height: 10px;
+    height: auto; 
+    position: relative;
+    overflow: hidden; 
+}
+
+.contenido-minuta {
+    position: relative;
+    z-index: 1;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--geni-navy);
+    word-wrap: break-word; 
+    word-break: break-word; 
+    /* 🚀 Magia negra eliminada: quitamos el white-space: pre-wrap; que inflaba la caja */
+}
+
+/* Marca de agua sutil en el fondo */
+.hoja-oficial::before {
+    content: '\F4B5'; /* Icono de chat de Bootstrap */
+    font-family: "bootstrap-icons";
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 15rem;
+    color: #f1f5f9;
+    opacity: 0.4;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- TARJETAS DE MÓDULOS (Dashboards Principales) --- */
+.module-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 30px;
+    height: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.module-card.active:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    border-color: var(--geni-teal);
+}
+.module-card.locked {
+    background-color: #f1f5f9;
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.module-icon {
+    width: 70px; height: 70px;
+    border-radius: 16px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+.bg-teal-light { background-color: #ccfbf1; color: var(--geni-teal); }
+.bg-blue-light { background-color: #e0f2fe; color: var(--accent-blue); }
+.bg-orange-light { background-color: #ffedd5; color: var(--geni-orange); }
+.bg-locked { background-color: #e2e8f0; color: #94a3b8; }
+
+.status-badge {
+    position: absolute;
+    top: 20px; right: 20px;
+    font-size: 0.75rem; font-weight: bold;
+    padding: 5px 12px; border-radius: 50px;
+}
+
+/* --- TARJETAS DE MÓDULOS (Para Menús y Dashboards principales) --- */
+.main-wrapper {
+    flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-start; 
+    padding-top: 1rem; padding-bottom: 2rem;
+}
+.header-section { margin-bottom: 2rem; text-align: center;}
+.welcome-title { 
+    font-weight: 900; font-size: 2.5rem; letter-spacing: -1px; margin-bottom: 5px;
+    background: linear-gradient(135deg, var(--geni-navy), var(--geni-teal));
+    background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-enlace { text-decoration: none !important; color: inherit; display: block; height: 100%; }
+
+.module-card { 
+    background: white; border: 1px solid rgba(0,0,0,0.05); border-radius: 20px; 
+    padding: 25px 25px; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+    cursor: pointer; height: 100%; display: flex; flex-direction: column;
+    align-items: flex-start; box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    position: relative; overflow: hidden;
+}
+.card-reto { border-top: 4px solid var(--accent-blue); }
+.card-funcional { border-top: 4px solid var(--accent-green); }
+
+.module-card:hover { transform: translateY(-5px); }
+.card-reto:hover { box-shadow: 0 15px 30px rgba(2, 132, 199, 0.15); }
+.card-funcional:hover { box-shadow: 0 15px 30px rgba(22, 163, 74, 0.15); }
+
+.icon-well {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 15px; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.module-card:hover .icon-well { transform: scale(1.1) rotate(-5deg); }
+.icon-well i { font-size: 1.5rem; } 
+.well-blue { background-color: #e0f2fe; color: var(--accent-blue); }
+.well-green { background-color: #dcfce7; color: var(--accent-green); }
+
+.module-title { font-weight: 800; font-size: 1.2rem; color: var(--geni-navy); margin-bottom: 8px;}
+.module-desc { color: var(--geni-gray); font-size: 0.9rem; line-height: 1.4; margin: 0 0 20px 0; }
+
+.action-arrow {
+    margin-top: auto; align-self: flex-end; width: 35px; height: 35px; 
+    border-radius: 50%; background-color: #f1f5f9; display: flex; 
+    align-items: center; justify-content: center; color: var(--geni-gray); transition: all 0.3s ease;
+}
+.card-reto:hover .action-arrow { background-color: var(--accent-blue); color: white; transform: translateX(5px); }
+.card-funcional:hover .action-arrow { background-color: var(--accent-green); color: white; transform: translateX(5px); }
+.action-arrow i { font-size: 1rem; }
+
+/* --- TARJETAS ANIMADAS (Para el Menú Principal) --- */
+.main-content {
+    flex-grow: 1; display: flex; flex-direction: column; justify-content: center;
+    padding-bottom: 2rem; max-width: 1100px; margin: 0 auto; width: 100%;
+}
+
+.welcome-section { margin-bottom: 2.5rem; text-align: center; }
+
+.module-card-animated { 
+    background: white; border: 1px solid rgba(0,0,0,0.05); border-radius: 24px; 
+    padding: 30px; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+    cursor: pointer; height: 100%; display: flex; flex-direction: column;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.03); position: relative;
+}
+
+.module-card-animated:hover { 
+    transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
+}
+
+/* Línea superior indicadora */
+.module-card-animated::before {
+    content: ''; position: absolute; top: 0; left: 10%; right: 10%; height: 4px;
+    background: var(--card-color); border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;
+    transition: all 0.3s ease;
+}
+.module-card-animated:hover::before { 
+    left: 0; right: 0; border-radius: 0; border-top-left-radius: 24px; border-top-right-radius: 24px;
+}
+
+.icon-box { 
+    width: 55px; height: 55px; border-radius: 14px; display: flex; align-items: center; 
+    justify-content: center; font-size: 1.8rem; margin-bottom: 20px; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.module-card-animated:hover .icon-box { transform: scale(1.1) rotate(-5deg); }
+
+.box-blue { background-color: #e0f2fe; color: #0284c7; } 
+.box-yellow { background-color: #fef3c7; color: #d97706; } 
+.box-green { background-color: #dcfce7; color: #16a34a; } 
+
+.link-action {
+    margin-top: auto; padding-top: 15px; font-weight: 700; font-size: 0.9rem;
+    display: flex; align-items: center;
+}
+.link-action i { transition: transform 0.2s; margin-left: 5px; }
+.module-card-animated:hover .link-action i { transform: translateX(5px); }
+
+.text-blue { color: #0284c7; }
+.text-yellow { color: #d97706; }
+.text-green { color: #16a34a; }
+
+.badge-formato {
+    font-size: 0.75rem; font-weight: 700; padding: 5px 10px; border-radius: 6px;
+    background-color: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0;
+    display: inline-block; margin-bottom: 10px;
+}
+
+/* ========================================== */
+/* --- FONDOS ESPECÍFICOS DE PANTALLA --- */
+/* ========================================== */
+
+/* Para el Panel Principal (dashboard.html) */
+.body-dashboard-main {
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(12, 131, 130, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(31, 71, 78, 0.08) 0px, transparent 50%);
+    height: 100vh; 
+    overflow: hidden; 
+    display: flex; 
+    flex-direction: column;
+    margin: 0;
+}
+
+/* Para el Submenú de Objetivos (dashboard_Objetivos.html) */
+.body-dashboard-objetivos {
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(2, 132, 199, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(22, 163, 74, 0.08) 0px, transparent 50%);
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    margin: 0;
+}
+
+.ficha-objetivo { 
+    border: none; background: white; border-radius: 16px; margin-bottom: 24px; 
+    overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: all 0.3s ease;
+    border-top: 5px solid var(--accent-blue);
+}
+.ficha-objetivo:hover { 
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.12); transform: translateY(-3px); 
+}
+
+.ficha-header { 
+    background-color: #ffffff; color: var(--geni-navy); padding: 18px 25px; 
+    font-weight: bold; border-bottom: 1px solid #edf2f7; 
+}
+.badge-peso { 
+    background-color: var(--bg-soft-blue); color: var(--accent-blue); 
+    border: 1px solid var(--accent-blue); padding: 6px 15px; 
+    font-size: 0.9rem; font-weight: bold;
+}
+
+/* Componentes de formulario dentro de las fichas */
+.textarea-custom { 
+    border-radius: 12px; border: 2px solid #edf2f7; resize:none; transition: 0.2s;
+}
+.textarea-custom:focus { 
+    border-color: var(--accent-blue); box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1); outline: none;
+}
+
+.btn-geni-orange { 
+    background-color: var(--geni-orange); color: white; font-weight: bold; 
+    border-radius: 12px; border: none; padding: 15px; transition: 0.3s; 
+}
+.btn-geni-orange:hover { 
+    background-color: #cf7a23; color: white; transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(232, 140, 44, 0.3); 
+}
+
+.card-seccion { 
+    border: none; border-radius: 16px; box-shadow: 0 5px 15px rgba(0,0,0,0.04); 
+    background: white; margin-bottom: 25px; overflow: hidden; 
+    border-top: 4px solid var(--accent-green);
+}
+/* Modificadores de color para la línea superior de la tarjeta sección */
+.card-seccion.border-blue { border-top-color: var(--accent-blue); }
+.card-seccion.border-orange { border-top-color: var(--geni-orange); }
+.card-seccion.border-transparent { border-top-color: transparent; }
+
+        /* ================================================================= */
+        /* 🚀 CASCARÓN DEL SÚPER PDF (MULTI-PÁGINA ANTIDESFASE)              */
+        /* (Solo para la vista previa en pantalla, NO toca el PDF real)      */
+        /* ================================================================= */
+        .hoja-a4 { 
+            background: white; 
+            width: 816px !important; /* Ancho rígido de Carta */
+            height: auto !important; /* Permite crecer infintamente en la web */
+            min-height: 1056px; 
+            margin: 0 auto; 
+            padding: 30px 40px; 
+            box-sizing: border-box; 
+            color: #334155; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: visible; /* EVITA CORTES MISTERIOSOS */
+        }
+/* ================================================================= */
+/* 🚀 TARJETAS DE PROGRESO DE EMPLEADO (Listas de Seguimiento/Cierre)*/
+/* ================================================================= */
+.card-empleado { 
+    border: none; 
+    border-radius: 16px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03); 
+    transition: all 0.3s ease; 
+    background: white; 
+    border-top: 5px solid var(--geni-teal); 
+}
+.card-empleado:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 15px 30px rgba(12, 131, 130, 0.15); 
+}
+
+/* Enlaces del menú de documentos dentro de la tarjeta */
+.doc-link {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 10px; font-size: 0.85rem; color: #334155; text-decoration: none;
+    border-radius: 6px; transition: all 0.2s ease; margin-bottom: 2px;
+}
+.doc-link:hover { background-color: var(--bg-soft-blue); color: var(--geni-teal); transform: translateX(3px); }
+.doc-link.pending { color: #94a3b8; }
+.doc-link.pending:hover { color: #64748b; background-color: #f1f5f9; }
+
+.text-teal { color: var(--geni-teal) !important; }
+.badge-guardado { background-color: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; font-weight: 600; font-size: 0.65rem;}
+.badge-pendiente { background-color: #f8fafc; color: #94a3b8; border: 1px solid #e2e8f0; font-weight: normal; font-size: 0.65rem;}
+
+/* Panel informativo superior (Guía rápida) */
+.info-panel {
+    background-color: white;
+    border-left: 5px solid var(--geni-teal); /* base neutral */
+    border-radius: 16px;
+    padding: 20px 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Variante azul */
+.info-panel.blue {
+    border-left-color: var(--accent-blue);
+}
+.info-panel.orange { border-left-color: var(--geni-orange); }
+
+.info-panel-icon {
+    width: 50px;
+    height: 50px;
+    background-color: var(--bg-soft-blue);
+    color: var(--geni-teal);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    margin-right: 20px;
+    flex-shrink: 0;
+}
+.icon-blue {
+    background-color: var(--bg-soft-blue);
+    color: var(--accent-blue);
+}
+
+.icon-orange {
+    background-color: var(--bg-soft-orange);
+    color: var(--geni-orange);
+}
+
+/* Botón principal de la tarjeta */
+.btn-evaluar { background-color: var(--geni-teal); color: white; font-weight: bold; border-radius: 10px; border: none; transition: 0.3s; }
+.btn-evaluar:hover { background-color: var(--geni-navy); color: white; transform: translateY(-2px);}
+/* ========================================== */
+/* --- TARJETAS DE LISTADO (Retos y Funciones) --- */
+/* ========================================== */
+
+.card-planeacion { 
+    background: white;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 20px; 
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03); 
+    transition: all 0.3s ease;
+    border-top: 4px solid var(--accent-green); /* base */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Variante azul */
+.card-planeacion.blue {
+    border-top-color: var(--accent-blue);
+}
+
+.card-planeacion:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+}
+
+/* Estilos de Modales Premium */
+.modal-content { border: none; border-radius: 20px; overflow: hidden; }
+.modal-header { background: linear-gradient(135deg, var(--geni-navy) 0%, var(--geni-teal) 100%); color: white; border: none; }
+.modal-header .btn-close { filter: brightness(0) invert(1); }
+
+.obj-mini-card { 
+    background: white; 
+    border: 1px solid #f1f5f9; 
+    border-radius: 12px; 
+    padding: 15px; 
+    margin-bottom: 15px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease;
+}
+.obj-mini-card:hover { transform: translateX(5px); }
+
+.animate-fade {
+    animation: fadeIn 0.4s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+        
+        /* Medición en el modal */
+.medicion-box {
+    background-color: #f8fafc;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: 15px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.btn-geni-green { 
+    background-color: var(--accent-green); 
+    color: white; 
+    font-weight: bold; 
+    transition: 0.3s; 
+    border: none; }
+.btn-geni-green:hover { 
+    background-color: #1a9547;
+    color: white; 
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(22, 160, 74, 0.3);
+ }
+
+ /* ========================================== */
+/* 🧱 TARJETA BASE REUTILIZABLE */
+/* ========================================== */
+.card-custom {
+    background: white;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Hover general */
+.card-custom:hover {
+    transform: translateY(-8px);
+}
+
+/* Variantes por estado */
+.card-top-blue    { border-top: 4px solid var(--accent-blue); }
+.card-top-green   { border-top: 4px solid var(--accent-green); }
+.card-top-orange  { border-top: 4px solid var(--geni-orange); }
+.card-top-gray    { border-top: 4px solid #e2e8f0; }
+
+/* Glow según estado */
+.card-glow-blue:hover {
+    box-shadow: 0 15px 35px rgba(2,132,199,0.15);
+}
+
+.card-glow-green:hover {
+    box-shadow: 0 15px 35px rgba(22,163,74,0.15);
+}
+
+.card-glow-orange:hover {
+    box-shadow: 0 15px 35px rgba(232,140,44,0.15);
+}
+
+.minuta-papel { 
+    background: #fffdf8;
+    border: 1px solid #f1e5d1;
+    border-radius: 12px;
+    padding: 20px;
+    font-size: 0.95rem;
+    color: #334155;
+}
+
+/* ================================================================= */
+/* 🚀 PANTALLA DE LOGIN (login.html)                                 */
+/* ================================================================= */
+
+.html-login, .body-login {
+    height: 100%;
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+}
+
+/* Contenedor principal dividido en 2 */
+.split-container-body {
+    display: flex;
+    height: 100vh;
+}
+
+/* Lado izquierdo: La imagen */
+.image-section {
+    flex: 6;
+    background-image: url('../images/PI-17636_1566490300.jpg'); /* 🚀 Ajusté la ruta de la imagen */
+    background-size: cover;   
+    background-position: 85% center; 
+    background-repeat: no-repeat;
+}
+
+/* Lado derecho: El formulario */
+.form-section {
+    flex: 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5%; 
+    background-color: white;
+}
+
+/* Centrar logo sobre el formulario */
+.logo-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Estilo de los Inputs (Línea abajo, sin borde alrededor) */
+.form-control-custom {
+    border: none;
+    border-bottom: 2px solid #ccc;
+    border-radius: 0;
+    padding-left: 30px; /* Espacio para el icono */
+    padding-bottom: 10px;
+    box-shadow: none !important; 
+    background-color: transparent;
+}
+
+/* Línea naranja cuando seleccionas el input (Mata el verde global) */
+.form-control-custom:focus {
+    border-color: transparent !important;
+    border-bottom-color: var(--geni-orange) !important;
+    box-shadow: none !important;
+}
+
+/* Contenedor relativo para posicionar los íconos */
+.input-group-custom {
+    position: relative;
+    margin-bottom: 2.5rem;
+}
+
+.input-group-custom i {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    color: #000;
+}
+
+.icon-left {
+    left: 0;
+    font-size: 1.2rem;
+}
+
+.icon-right {
+    right: 0;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Botón Teal (Verde Azulado) específico del login */
+.btn-teal-login {
+    background-color: var(--geni-teal); 
+    color: white;
+    border-radius: 50px; 
+    padding: 12px;
+    font-weight: 500;
+    border: none;
+    transition: 0.3s;
+}
+
+.btn-teal-login:hover {
+    background-color: var(--geni-navy);
+    color: white;
+}
+
+/* Fila de Recordar y Olvidaste tu contraseña */
+.options-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    margin-bottom: 3rem;
+}
+
+/* Para pantallas pequeñas (celulares), ocultamos la imagen */
+@media (max-width: 768px) {
+    .image-section { display: none; }
+    .form-section { padding: 15%; }
+}
+
+/* ================================================================= */
+/* 🚀 CAJAS DE TEXTO ESPECIALES Y BOTONES DE ACCIÓN (Minutas/Notas)  */
+/* ================================================================= */
+
+/* Botón secundario para acciones como Agendar Reuniones / Mensajes */
+.btn-mensaje { 
+    background-color: #e0f2fe; color: #0369a1; font-weight: bold; 
+    border: 1px solid #bae6fd; border-radius: 12px; transition: 0.3s;
+}
+.btn-mensaje:hover { 
+    background-color: #bae6fd; color: #0369a1; transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(3, 105, 161, 0.2);
+}
+
+/* Caja de Minuta (Pública - Borde Naranja al enfocar) */
+.minuta-box { 
+    border: 2px solid #edf2f7; border-radius: 12px; background-color: #f8fafc; 
+    transition: all 0.3s ease; font-size: 1rem; resize: none; min-height: 180px; 
+}
+.minuta-box:focus { 
+    border-color: var(--geni-orange) !important; 
+    box-shadow: 0 0 0 4px rgba(232, 140, 44, 0.15) !important; 
+    outline: none; background-color: #ffffff;
+}
+
+/* Caja de Notas (Privada - Borde Gris Punteado) */
+.privada-box {
+    border: 2px dashed #cbd5e1; border-radius: 12px; background-color: #f8fafc;
+    transition: all 0.3s ease; font-size: 0.95rem; resize: none; min-height: 120px;
+}
+.privada-box:focus {
+    border-color: #94a3b8 !important; 
+    box-shadow: 0 0 0 4px rgba(148, 163, 184, 0.15) !important;
+    outline: none; background-color: #ffffff;
+}
+
+/* Estilos para las pestañas corporativas */
+.nav-tabs .nav-link.active {
+    border-bottom: 3px solid var(--geni-orange) !important;
+    background-color: transparent !important;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+}
+.nav-tabs .nav-link:hover:not(.active) {
+    border-bottom: 3px solid #e2e8f0;
+}
+
+    .kpi-interactive { transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; cursor: pointer; }
+    .kpi-interactive:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important; background-color: #f8fafc; }
+    .kpi-hint { font-size: 0.8rem; opacity: 0; transform: translateX(-10px); transition: all 0.3s ease; }
+    .kpi-interactive:hover .kpi-hint { opacity: 1; transform: translateX(0); }
+    .kpi-activa { background-color: #f0f9ff !important; box-shadow: 0 0 0 2px var(--accent-blue) inset !important; }
+    .module-card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; }
+    .module-card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important; }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+    body { background-color: #f8fafc; }
+    .reset-card { width: 100%; max-width: 450px; border-radius: 16px; border: none; }
+    .logo-container-reset { text-align: center; margin-bottom: 25px; }
+    .icon-right { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; cursor: pointer; z-index: 10; }
+    .input-group-custom-reset { position: relative; }
+    .input-group-custom-reset input { padding-right: 40px; }

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeNI - Panel de Administración</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        .nav-tabs .nav-link.active {
+            border-bottom: 3px solid var(--geni-orange) !important;
+            background-color: transparent !important;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+        .nav-tabs .nav-link:hover:not(.active) {
+            border-bottom: 3px solid #e2e8f0;
+        }
+        .switch-custom .form-check-input:checked {
+            background-color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+        .permiso-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #f8fafc;
+            transition: all 0.2s;
+        }
+        .permiso-card:hover {
+            border-color: var(--accent-blue);
+            background-color: #f0f9ff;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-universal shadow-sm">
+    <div class="container-fluid px-lg-4">
+        <a class="navbar-brand" href="#">
+            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm" style="width: 35px; height: 35px; overflow: hidden; display: inline-flex; vertical-align: middle;">
+                <img src="images/logoF.png" style="width: 100%; height: 100%; object-fit: cover; padding: 2px;" alt="GeNI">
+            </div>
+            GeNI Evaluaciones
+        </a>
+        
+        <div class="dropdown ms-auto me-3">
+            <button class="btn btn-sm btn-outline-light dropdown-toggle shadow-none rounded-pill px-3" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-globe2 me-1"></i> <span id="textoIdiomaActual">Español</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" style="border-radius: 12px;">
+                <li>
+                    <button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="en">
+                        🇺🇸 <span class="ms-2">English</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="dropdown-item d-flex align-items-center py-2 fw-medium opcion-idioma" data-lang="es">
+                        🇲🇽 <span class="ms-2">Español</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#menuUniversal">
+            <i class="bi bi-list fs-3"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="menuUniversal">
+            <ul class="navbar-nav ms-auto me-4" id="menuDinamico"></ul>
+            <div class="d-flex align-items-center border-start ps-lg-4 border-light border-opacity-25 mt-3 mt-lg-0">
+                <span class="text-white me-3 fw-medium" id="nav_nombre_admin">
+                    <i class="bi bi-person-circle me-1 opacity-75"></i> Cargando...
+                </span>
+                <button class="btn-logout-nav" id="btnCerrarSesion">
+                    <i class="bi bi-box-arrow-right me-1"></i> <span data-i18n="nav_salir"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5 mt-5">
+    <div class="mb-4">
+        <h2 class="fw-bold mb-1" style="color: var(--geni-navy); letter-spacing: -0.5px;">
+            <i class="bi bi-shield-lock-fill text-primary me-2"></i> <span data-i18n="tit_admin"></span>
+        </h2>
+        <p class="text-muted mb-0" data-i18n="desc_admin"></p>
+    </div>
+
+    <ul class="nav nav-tabs mb-4 border-bottom-0" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold px-4" id="crear-tab" data-bs-toggle="tab" data-bs-target="#tab-crear" type="button" role="tab" style="color: var(--geni-navy);">
+                <i class="bi bi-person-plus-fill me-2"></i> <span data-i18n="tab_crear"></span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold px-4 text-muted" id="lista-tab" data-bs-toggle="tab" data-bs-target="#tab-lista" type="button" role="tab">
+                <i class="bi bi-people-fill me-2"></i> <span data-i18n="tab_dir"></span>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold px-4 text-muted" id="solicitudes-tab" data-bs-toggle="tab" data-bs-target="#tab-solicitudes" type="button" role="tab">
+                <i class="bi bi-bell-fill text-warning me-2"></i> <span data-i18n="btn_solicitudes_clave"></span>
+            </button>
+        </li>   
+    </ul>
+
+    <div class="tab-content" id="adminTabsContent">
+        
+        <div class="tab-pane fade show active" id="tab-crear" role="tabpanel" tabindex="0">
+            <div class="card shadow-sm border-0" style="border-top: 4px solid var(--accent-blue);">
+                <div class="card-body p-4 p-md-5">
+                    <form id="formCrearUsuario">
+                        <h5 class="fw-bold mb-3" style="color: var(--geni-navy);"><i class="bi bi-person-vcard me-2"></i><span data-i18n="tit_datos"></span></h5>
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted"><span data-i18n="lbl_num"></span> *</label>
+                                <input type="text" id="num_empleado" class="form-control shadow-none" required data-i18n-placeholder="ph_numeroEmpleado">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted"><span data-i18n="lbl_nombre"></span> *</label>
+                                <input type="text" id="nombre_completo" class="form-control shadow-none" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted" data-i18n="lbl_puesto"></label>
+                                <input type="text" id="puesto" class="form-control shadow-none">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted" data-i18n="lbl_depto"></label>
+                                <input type="text" id="departamento" class="form-control shadow-none">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-muted small">
+                                    <i class="bi bi-building me-1 text-primary"></i> <span data-i18n="lbl_planta">Planta / Ubicación</span>
+                                </label>
+                                <div class="input-group">
+                                    <select class="form-select shadow-sm" id="crear_planta">
+                                        <option value="" disabled selected>Cargando...</option>
+                                    </select>
+                                    <button class="btn btn-outline-primary shadow-sm" type="button" id="btnAgregarPlanta" title="Agregar nueva planta">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                    <button class="btn btn-outline-secondary shadow-sm" type="button" data-bs-toggle="modal" data-bs-target="#modalGestionarPlantas" title="Gestionar Plantas">
+                                        <i class="bi bi-gear-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <h5 class="fw-bold mb-3" style="color: var(--geni-navy);"><i class="bi bi-diagram-3 me-2"></i><span data-i18n="tit_estructura"></span></h5>
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-muted" data-i18n="lbl_jefe"></label>
+                                <input type="text" id="buscadorJefe" class="form-control mb-2 shadow-none" data-i18n-placeholder="ph_buscador">
+                                <div id="contenedorJefes" class="border rounded p-2" style="max-height: 200px; overflow-y: auto; background-color: #f8f9fa;">
+                                    </div>
+                            </div>
+                            <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted" data-i18n="lbl_pass"></label>
+                            <div class="alert alert-info py-2 mb-0 d-flex align-items-center" style="background-color: var(--bg-soft-blue); border-color: var(--accent-blue); color: var(--geni-navy);">
+                                <i class="bi bi-magic fs-5 me-2" style="color: var(--accent-blue);"></i>
+                                <span class="small fw-medium" data-i18n="desc_pass"></span>
+                            </div>
+                        </div>
+                        </div>
+                        
+                        <h5 class="fw-bold mb-3" style="color: var(--geni-navy);"><i class="bi bi-sliders me-2"></i><span data-i18n="tit_permisos"></span></h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <div class="permiso-card d-flex align-items-center h-100">
+                                    <div class="form-check form-switch fs-4 mb-0 ms-2 me-3">
+                                        <input class="form-check-input shadow-none" type="checkbox" id="checkLider">
+                                    </div>
+                                    <div>
+                                        <label class="fw-bold d-block text-dark mb-0" data-i18n="lbl_lider"></label>
+                                        <span class="small text-muted" data-i18n="desc_lider"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="permiso-card d-flex align-items-center h-100 border-success bg-success bg-opacity-10">
+                                    <div class="form-check form-switch fs-4 mb-0 ms-2 me-3">
+                                        <input class="form-check-input shadow-none bg-success border-success" type="checkbox" id="checkRH">
+                                    </div>
+                                    <div>
+                                        <label class="fw-bold d-block text-success mb-0" data-i18n="lbl_rh"></label>
+                                        <span class="small text-muted" data-i18n="desc_rh"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="permiso-card d-flex align-items-center h-100 border-danger bg-danger bg-opacity-10">
+                                    <div class="form-check form-switch fs-4 mb-0 ms-2 me-3">
+                                        <input class="form-check-input shadow-none bg-danger border-danger" type="checkbox" id="checkAdmin">
+                                    </div>
+                                    <div>
+                                        <label class="fw-bold d-block text-danger mb-0" data-i18n="lbl_adminit"></label>
+                                        <span class="small text-muted" data-i18n="desc_adminit"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn btn-outline-secondary me-2" id="btnLimpiar" data-i18n="btn_limpiar"></button>
+                            <button type="submit" class="btn btn-primary fw-bold px-4" id="btnGuardar">
+                                <i class="bi bi-save-fill me-1"></i> <span data-i18n="btn_guardar_usr"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-lista" role="tabpanel" tabindex="0">
+            <div class="card shadow-sm border-0" style="border-top: 4px solid var(--geni-teal);">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0" style="color: var(--geni-navy);" data-i18n="tit_colab"></h5>
+                        <button class="btn btn-sm btn-outline-secondary" id="btnActualizar">
+                            <i class="bi bi-arrow-clockwise me-1"></i> <span data-i18n="btn_actualizar"></span>
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="bg-light text-muted small">
+                                <tr>
+                                    <th data-i18n="th_num"></th>
+                                    <th data-i18n="th_nombre"></th>
+                                    <th data-i18n="th_puesto"></th>
+                                    <th data-i18n="th_nivel"></th>
+                                    <th class="text-end" data-i18n="th_acciones"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaUsuariosBody">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">
+                                        <div class="spinner-border spinner-border-sm text-primary me-2"></div> <span data-i18n="carga_usuarios"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-pane fade" id="tab-solicitudes" role="tabpanel" tabindex="0">
+            <div class="card shadow-sm border-0" style="border-top: 4px solid var(--geni-orange);">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0" style="color: var(--geni-navy);">
+                            <i class="bi bi-bell-fill text-warning me-2"></i> <span data-i18n="tit_solicitudes"></span>
+                        </h5>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="cargarSolicitudesPassword()">
+                            <i class="bi bi-arrow-clockwise me-1"></i> <span data-i18n="btn_actualizar"></span>
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="bg-light text-muted small">
+                                <tr>
+                                    <th data-i18n="th_num"></th>
+                                    <th data-i18n="th_nombre"></th>
+                                    <th data-i18n="th_depto"></th>
+                                    <th class="text-end" data-i18n="th_acciones"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaSolicitudesBody">
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">
+                                        <div class="spinner-border spinner-border-sm text-primary me-2"></div> 
+                                        <span data-i18n="carga_solicitudes"></span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> </div>
+
+<div class="modal fade" id="modalEditarUsuario" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content shadow-lg border-0">
+            <div class="modal-header text-white" style="background-color: var(--geni-navy);">
+                <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i><span data-i18n="modal_tit"></span></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <form id="formEditarUsuario">
+                    <input type="hidden" id="edit_num_empleado">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-muted small" data-i18n="lbl_nombre"></label>
+                            <input type="text" class="form-control shadow-none bg-light" id="edit_nombre" required>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-muted small" data-i18n="lbl_puesto"></label>
+                            <input type="text" class="form-control shadow-none bg-light" id="edit_puesto">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-muted small" data-i18n="lbl_depto"></label>
+                            <input type="text" class="form-control shadow-none bg-light" id="edit_depto">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-muted small"><i class="bi bi-building me-1 text-primary"></i> <span data-i18n="lbl_planta">Planta</span></label>
+                            <select class="form-select shadow-none bg-light" id="edit_planta">
+                                <option value="" disabled selected>Cargando...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border">
+                        <label class="form-label fw-bold" style="color: var(--geni-teal);"><i class="bi bi-shield-lock-fill me-2"></i><span data-i18n="tit_permisos"></span></label>
+                        <div class="d-flex gap-4 mt-2">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input shadow-none" type="checkbox" id="edit_es_jefe">
+                                <label class="form-check-label small fw-medium" data-i18n="lbl_es_jefe"></label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input shadow-none" type="checkbox" id="edit_es_rh">
+                                <label class="form-check-label small fw-medium" data-i18n="lbl_es_rh"></label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input shadow-none" type="checkbox" id="edit_es_admin">
+                                <label class="form-check-label small fw-medium" data-i18n="lbl_es_admin"></label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 bg-light">
+                <button type="button" class="btn btn-secondary fw-bold px-4" data-bs-dismiss="modal" data-i18n="btn_cancelar"></button>
+                <button type="button" class="btn btn-geni-orange fw-bold px-4" id="btnGuardarCambios" data-i18n="btn_guardar_cambios"></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modalGestionarPlantas" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-light border-bottom-0">
+                <h5 class="modal-title fw-bold" style="color: var(--geni-navy);">
+                    <i class="bi bi-building-gear me-2 text-secondary"></i><span data-i18n="tit_gestionar_plantas">Gestionar Plantas</span>
+                </h5>
+                <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p class="text-muted small mb-3" data-i18n="desc_gestionar_plantas">Administra las ubicaciones disponibles. No podrás eliminar plantas que tengan empleados activos asignados.</p>
+                
+                <ul class="list-group list-group-flush border-top border-bottom" id="listaPlantasUI">
+                    <div class="text-center py-4 text-muted">
+                        <div class="spinner-border spinner-border-sm text-primary mb-2" role="status"></div>
+                        <br>Cargando plantas...
+                    </div>
+                </ul>
+            </div>
+            <div class="modal-footer border-top-0 bg-light">
+                <button type="button" class="btn btn-outline-secondary fw-bold px-4" data-bs-dismiss="modal" data-i18n="btn_cerrar">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard_admin.js"></script>
+
+</body>
+</html>
